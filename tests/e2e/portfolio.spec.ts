@@ -120,14 +120,24 @@ test('galería por categoría y lightboxes de los cuatro carruseles', async ({ p
     await expect
       .poll(() => preview.locator('img').evaluate((img) => (img as HTMLImageElement).naturalWidth))
       .toBeGreaterThan(0);
+    const original = await preview.locator('img').getAttribute('src');
+    const thirdPreview = carousel.getByRole('button', {
+      name: /Haz clic para ampliar\. Ver captura 3 de/,
+      includeHidden: true,
+    });
+    const following = await thirdPreview.locator('img').getAttribute('src');
+    expect(original).toBeTruthy();
+    expect(following).toBeTruthy();
     await preview.click();
     await expect(dialog).toBeVisible();
-    const original = await dialog.locator('img').getAttribute('src');
-    expect(original).toBeTruthy();
+    const enlarged = dialog.getByRole('img');
+    await expect(enlarged).toHaveAttribute('src', original!);
+    await expect(dialog.getByRole('button', { name: 'Cerrar imagen ampliada' })).toBeFocused();
     await page.keyboard.press('ArrowRight');
-    await expect(dialog.locator('img')).not.toHaveAttribute('src', original!);
+    await expect(enlarged).not.toHaveAttribute('src', original!);
+    await expect(enlarged).toHaveAttribute('src', following!);
     await page.keyboard.press('ArrowLeft');
-    await expect(dialog.locator('img')).toHaveAttribute('src', original!);
+    await expect(enlarged).toHaveAttribute('src', original!);
     await checkWidth(page);
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();

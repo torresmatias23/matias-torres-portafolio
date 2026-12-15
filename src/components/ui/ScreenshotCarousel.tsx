@@ -240,14 +240,16 @@ function ScreenshotCarousel({
         {slides.length > 1 && !reducedMotion ? <button type="button" className="shrink-0 rounded-lg border border-white/15 px-3 py-2 hover:bg-white/10" aria-label={`${isStopped ? 'Reanudar' : 'Pausar'} carrusel de ${projectName}`} aria-pressed={isStopped} onClick={() => setIsStopped((current) => !current)}>{isStopped ? 'Reanudar' : 'Pausar'}</button> : null}
       </div>
 
-      <ImageLightbox
-        screenshots={slides}
-        labels={labels}
-        initialIndex={lightboxIndex}
-        projectName={projectName}
-        isOpen={isLightboxOpen}
-        onClose={closeLightbox}
-      />
+      {isLightboxOpen && (
+        <ImageLightbox
+          screenshots={slides}
+          labels={labels}
+          initialIndex={lightboxIndex}
+          projectName={projectName}
+          isOpen
+          onClose={closeLightbox}
+        />
+      )}
     </>
   );
 }
