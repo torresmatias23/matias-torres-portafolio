@@ -184,7 +184,7 @@ function ScreenshotCarousel({
                   className={`group h-full w-full cursor-pointer overflow-hidden focus:outline-none focus:ring-2 focus:ring-inset focus:ring-cyan-300/70 ${
                     imageFailed ? 'hidden' : 'block'
                   }`}
-                  aria-label={`Ampliar captura ${index + 1} de ${projectName}`}
+                  aria-label={`Haz clic para ampliar. Ver captura ${index + 1} de ${projectName}`}
                   onClick={() => openLightbox(index, image)}
                 >
                   {renderPreviewImage(image, index)}

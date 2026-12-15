@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { academicProfile } from '../../data/profile';
 import GlassCard from '../ui/GlassCard';
 import SectionTitle from '../ui/SectionTitle';
 
@@ -27,8 +28,19 @@ function ProfilePreview() {
       </div>
       <p className="mt-5 text-lg font-bold text-white">Matías Torres</p>
       <p className="mt-1 text-sm leading-6 text-slate-300">
-        Estudiante de Ingeniería en Informática
+        {academicProfile.qualification}
       </p>
+      <h3 className="mt-5 text-sm font-semibold text-cyan-100">
+        Formación académica · {academicProfile.institution}
+      </h3>
+      <dl className="mt-2 space-y-1 text-sm leading-6 text-slate-300">
+        {academicProfile.details.map(([label, value]) => (
+          <div key={label}>
+            <dt className="inline">{label}: </dt>
+            <dd className="inline">{value}</dd>
+          </div>
+        ))}
+      </dl>
     </GlassCard>
   );
 }
@@ -50,13 +62,16 @@ function About() {
             Matías Andrés Torres Troncoso
           </p>
           <p className="mt-4 text-base leading-8 text-slate-300 sm:text-lg">
-            Soy estudiante de Ingeniería en Informática en Duoc UC, con interés en el desarrollo de software, aplicaciones web y móviles, bases de datos y nuevas tecnologías.
+            Soy egresado de Ingeniería en Informática de Duoc UC, con mi proceso académico y práctica profesional finalizados, actualmente a la espera de la emisión de mi título profesional.
           </p>
           <p className="mt-5 text-base leading-8 text-slate-300 sm:text-lg">
-            Durante mi formación he trabajado en proyectos académicos, personales y profesionales, utilizando diferentes lenguajes, frameworks y herramientas para construir soluciones digitales. Me interesa comprender los problemas, diseñar alternativas y desarrollar aplicaciones que sean funcionales, claras y fáciles de utilizar.
+            Me interesa el desarrollo de software, las aplicaciones web y móviles, la automatización de procesos, la inteligencia artificial y las tecnologías cloud.
           </p>
           <p className="mt-5 text-base leading-8 text-slate-300 sm:text-lg">
-            Me considero una persona responsable, comprometida con el aprendizaje continuo y capaz de adaptarme a nuevos desafíos. Disfruto trabajar en equipo, compartir conocimientos y seguir desarrollando mis habilidades como profesional del área informática.
+            Durante mi formación he desarrollado proyectos académicos, personales y profesionales, utilizando diferentes lenguajes, frameworks y herramientas para construir soluciones digitales funcionales, escalables y orientadas a las necesidades de los usuarios.
+          </p>
+          <p className="mt-5 text-base leading-8 text-slate-300 sm:text-lg">
+            Me caracterizo por mi responsabilidad, autonomía, capacidad de aprendizaje y compromiso con la mejora continua. Actualmente cuento con disponibilidad inmediata para incorporarme a un equipo de desarrollo y continuar creciendo profesionalmente.
           </p>
         </GlassCard>
       </div>

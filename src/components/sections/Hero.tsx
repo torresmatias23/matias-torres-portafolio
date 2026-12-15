@@ -1,6 +1,6 @@
 import ButtonLink from '../ui/ButtonLink';
 import GlassCard from '../ui/GlassCard';
-import { cvUrl } from '../../data/profile';
+import { academicProfile, cvUrl } from '../../data/profile';
 
 const links = {
   github: 'https://github.com/torresmatias23',
@@ -13,16 +13,16 @@ function Hero() {
       <div className="hero-layout">
         <div className="max-w-3xl">
           <p className="mb-5 inline-flex rounded-full border border-cyan-300/25 bg-cyan-300/10 px-4 py-2 text-sm font-medium text-cyan-100 backdrop-blur">
-            Disponible para oportunidades laborales
+            Disponibilidad laboral inmediata
           </p>
           <h1 className="text-5xl font-black leading-tight text-white sm:text-6xl lg:text-7xl">
             Matías Torres
           </h1>
           <p className="mt-5 max-w-2xl text-xl font-medium text-cyan-100 sm:text-2xl">
-            Estudiante de Ingeniería en Informática | Desarrollo de Software
+            Desarrollador de Software | {academicProfile.qualification}
           </p>
           <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
-            Estudiante de Ingeniería en Informática en Duoc UC, con experiencia práctica en desarrollo web y móvil, backend, bases de datos y soluciones empresariales. Durante mi práctica profesional participé en el desarrollo de aplicaciones y sistemas para procesos industriales y comerciales.
+            Egresado de Ingeniería en Informática de Duoc UC, con título profesional en trámite y experiencia en desarrollo web, aplicaciones móviles, backend, bases de datos e integración de sistemas. Interesado en construir soluciones tecnológicas para necesidades reales y continuar creciendo profesionalmente.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 type ImageLightboxProps = {
@@ -64,21 +64,21 @@ function ImageLightbox({
     };
   }, [isOpen]);
 
-  const goToPrevious = () => {
+  const goToPrevious = useCallback(() => {
     if (slides.length <= 1) {
       return;
     }
 
     setCurrentIndex((current) => (current - 1 + slides.length) % slides.length);
-  };
+  }, [slides.length]);
 
-  const goToNext = () => {
+  const goToNext = useCallback(() => {
     if (slides.length <= 1) {
       return;
     }
 
     setCurrentIndex((current) => (current + 1) % slides.length);
-  };
+  }, [slides.length]);
 
   useEffect(() => {
     if (!isOpen) {
@@ -112,7 +112,7 @@ function ImageLightbox({
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen, onClose, slides.length]);
+  }, [isOpen, onClose, goToPrevious, goToNext]);
 
   if (!isOpen || typeof document === 'undefined') {
     return null;

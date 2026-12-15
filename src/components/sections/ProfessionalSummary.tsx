@@ -26,9 +26,7 @@ function ProfessionalSummary() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {summaryItems.map((item) => (
           <GlassCard key={item.label} className="p-5">
-            <p className="text-2xl font-black leading-tight text-white sm:text-3xl">
-              {item.value}
-            </p>
+            <p className="text-2xl font-black leading-tight text-white sm:text-3xl">{item.value}</p>
             <p className="mt-2 text-sm font-medium text-slate-300">{item.label}</p>
           </GlassCard>
         ))}

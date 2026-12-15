@@ -15,7 +15,9 @@ import Experience from './components/sections/Experience';
 function App() {
   return (
     <div className="min-h-screen overflow-x-clip bg-[linear-gradient(155deg,#071526_0%,#020617_40%,#0b1423_75%,#020617_100%)] text-slate-100">
-      <a href="#contenido" className="skip-link">Saltar al contenido</a>
+      <a href="#contenido" className="skip-link">
+        Saltar al contenido
+      </a>
       <Header />
       <main id="contenido" tabIndex={-1}>
         <Hero />

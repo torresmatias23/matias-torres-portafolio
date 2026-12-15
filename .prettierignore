@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.tmp/
+public/
+private-assets/
+coverage/
+test-results/
+playwright-report/
+package-lock.json
+# Existing profile, case studies and galleries are outside this formatting pass.
+src/data/
+src/components/sections/Hero.tsx
+src/components/sections/About.tsx
+src/components/sections/Experience.tsx
+src/components/sections/CVSection.tsx
+src/components/ui/SolutionGallery*.tsx
+src/components/ui/ImageLightbox.tsx
+src/components/ui/ScreenshotCarousel.tsx
+src/components/ui/ProjectVideoModal.tsx

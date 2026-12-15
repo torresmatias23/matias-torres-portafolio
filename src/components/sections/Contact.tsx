@@ -19,7 +19,7 @@ function Contact() {
       <SectionTitle
         eyebrow="Contacto"
         title="Hablemos"
-        description="Disponible para oportunidades laborales en desarrollo de software y equipos tecnológicos."
+        description="Tengo disponibilidad inmediata para incorporarme a un equipo como desarrollador de software junior."
       />
 
       <GlassCard className="mx-auto max-w-4xl p-6 sm:p-8">
@@ -31,19 +31,18 @@ function Contact() {
             <a
               href={contact.emailHref}
               className="break-all text-lg font-semibold text-white transition hover:text-cyan-100"
-              aria-label="Enviar correo a Matías Andrés Torres Troncoso"
             >
               {contact.email}
             </a>
             <a
               href={contact.phoneHref}
               className="mt-2 block text-base font-medium text-cyan-100 transition hover:text-white"
-              aria-label="Llamar a Matías Andrés Torres Troncoso"
             >
               {contact.phone}
             </a>
             <p className="mt-3 leading-7 text-slate-300">
-              Me interesa aportar en soluciones web, móviles y empresariales. Conversemos sobre tu equipo y sus próximos desafíos.
+              Me interesa aportar en soluciones web, móviles y empresariales. Conversemos sobre tu equipo
+              y sus próximos desafíos.
             </p>
           </div>
 

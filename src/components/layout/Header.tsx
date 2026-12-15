@@ -23,7 +23,10 @@ function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-slate-950/70 backdrop-blur-xl">
-      <nav aria-label="Navegación principal" className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-6 lg:px-8">
+      <nav
+        aria-label="Navegación principal"
+        className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-6 lg:px-8"
+      >
         <a href="#inicio" className="text-base font-bold tracking-wide text-white">
           Matías Torres
         </a>
@@ -65,7 +68,11 @@ function Header() {
       </nav>
 
       {isOpen ? (
-        <div id="menu-mobile" className="border-t border-white/10 bg-slate-950/85 px-5 py-4 backdrop-blur-xl xl:hidden" onKeyDown={handleMenuKeyDown}>
+        <div
+          id="menu-mobile"
+          className="border-t border-white/10 bg-slate-950/85 px-5 py-4 backdrop-blur-xl xl:hidden"
+          onKeyDown={handleMenuKeyDown}
+        >
           <div className="mx-auto grid max-w-7xl grid-cols-2 gap-2">
             {navItems.map((item) => (
               <a

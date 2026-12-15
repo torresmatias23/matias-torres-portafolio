@@ -1,49 +1,64 @@
 import { energyacsGallery, type SolutionScreenshot } from './energyacsGallery';
 
+export type ProjectVideo = {
+  src: string;
+  poster: string;
+  subtitle: string;
+  duration: string;
+};
+
+export type TechnicalDetail = {
+  title: string;
+  description: string;
+  evidence?: { label: string; url: string };
+};
+
 export type Project = {
   name: string;
   type?: string;
   description: string;
-  problemSolved: string;
   technologies: string[];
   status: string;
-  role: string;
-  learning: string;
+  technicalDetails?: TechnicalDetail[];
+  problemSolved?: string;
+  role?: string;
+  learning?: string;
   screenshots: string[];
   screenshotLabels?: string[];
+  video?: ProjectVideo;
   solutionGallery?: SolutionScreenshot[];
-  solutions?: { name: string; description: string }[];
   previewFit?: 'cover' | 'contain';
   previewFrame?: 'phone';
   featured?: boolean;
-  demoUrl: string;
-  repositoryUrl: string;
+  demoUrl?: string;
+  repositoryUrl?: string;
 };
 
 export const archivedProjects: Project[] = [
   {
     name: 'BYV.STOREEE',
-    type: 'E-commerce streetwear para negocio real',
-    description:
-      'Plataforma de comercio electrónico desarrollada para un emprendimiento real de streetwear en Chile. Permite presentar productos en stock inmediato, artículos disponibles a pedido, próximos lanzamientos y selecciones destacadas, facilitando la consulta y compra mediante WhatsApp.',
-    problemSolved:
-      'Centraliza el catálogo del negocio, diferencia claramente la disponibilidad y modalidad de compra de cada producto, mejora la presentación comercial y permite administrar productos, variantes, imágenes y próximos drops desde un panel protegido.',
-    technologies: [
-      'Next.js',
-      'React',
-      'TypeScript',
-      'Tailwind CSS',
-      'Supabase',
-      'PostgreSQL',
-      'Supabase Auth',
-      'Supabase Storage',
-      'Vercel',
+    type: 'Catálogo de streetwear',
+    description: 'Plataforma de comercio digital para una marca de streetwear, con catálogo dinámico, gestión de productos y administración de lanzamientos.',
+    technologies: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Vercel'],
+    status: 'Proyecto comercial funcional',
+    technicalDetails: [
+      {
+        title: 'Actualización de imágenes',
+        description: 'Al reemplazar una foto, el sistema conserva el archivo anterior hasta que la base de datos confirma el cambio. Si el guardado falla, intenta retirar solo las imágenes nuevas.',
+      },
+      {
+        title: 'Catálogo y datos',
+        description: 'Next.js conecta el catálogo público y el panel de administración con Supabase. PostgreSQL relaciona cada producto con sus variantes e imágenes.',
+      },
+      {
+        title: 'Control de acceso',
+        description: 'Supabase Auth identifica al usuario. Las políticas de seguridad por fila (RLS) restringen la edición del catálogo al rol administrador.',
+      },
+      {
+        title: 'Pruebas automatizadas',
+        description: 'Hay casos para permisos, validación de productos y recuperación de archivos tras un guardado fallido.',
+      },
     ],
-    status: 'Proyecto real funcional en desarrollo',
-    role:
-      'Desarrollo full stack, diseño de interfaz, experiencia de usuario, modelamiento de datos, integración con Supabase, autenticación, administración de productos, variantes, imágenes, drops y despliegue en Vercel.',
-    learning:
-      'Demuestra desarrollo de una plataforma comercial completa, uso de Next.js App Router, autenticación y roles, CRUD administrativo, almacenamiento de imágenes, modelamiento relacional, validaciones, diseño responsive, SEO y despliegue continuo.',
     screenshots: [
       '/images/projects/byv-storeee/home.png',
       '/images/projects/byv-storeee/featured.png',
@@ -57,7 +72,6 @@ export const archivedProjects: Project[] = [
     previewFit: 'contain',
     featured: true,
     demoUrl: 'https://byv-storeee.vercel.app',
-    repositoryUrl: '#',
   },
   {
     name: 'Habita360',
@@ -71,14 +85,7 @@ export const archivedProjects: Project[] = [
       'Desarrollo de interfaz, estructura de vistas, módulos administrativos, integración con backend, autenticación JWT y organización de rutas del frontend.',
     learning:
       'Demuestra desarrollo de un sistema web completo, consumo de API, manejo de autenticación, roles, vistas administrativas y solución de problemas reales.',
-    screenshots: [
-      '/images/projects/habita360/dashboard.png',
-      '/images/projects/habita360/login.png',
-      '/images/projects/habita360/units.png',
-      '/images/projects/habita360/profile.png',
-    ],
-    demoUrl: '#',
-    repositoryUrl: '#',
+    screenshots: [],
   },
   {
     name: 'VoxIA',
@@ -92,29 +99,32 @@ export const archivedProjects: Project[] = [
       'Desarrollo de interfaz, lógica de pedidos, catálogo, flujo de cocina, entrenamiento de términos, backend e integración en tiempo real.',
     learning:
       'Demuestra integración entre aplicación, backend, APIs, WebSockets, lógica de negocio, automatización e IA aplicada a pedidos.',
-    screenshots: [
-      '/images/projects/voxia/dashboard.png',
-      '/images/projects/voxia/onboarding.png',
-      '/images/projects/voxia/kitchen.png',
-      '/images/projects/voxia/training.png',
-      '/images/projects/voxia/analytics.png',
-    ],
+    screenshots: [],
     previewFit: 'contain',
-    demoUrl: '#',
-    repositoryUrl: '#',
   },
   {
     name: 'MiCloset',
-    description:
-      'Aplicación móvil enfocada en la organización de prendas, creación de outfits, gestión de closet digital y generación de sugerencias de looks según ocasión, clima y estilo.',
-    problemSolved:
-      'Ayuda a los usuarios a organizar su ropa, visualizar prendas disponibles, guardar outfits y planificar combinaciones desde una aplicación móvil.',
-    technologies: ['Flutter', 'Dart'],
-    status: 'Base funcional en desarrollo',
-    role:
-      'Diseño de pantallas, navegación mobile, estructura de vistas, gestión de prendas, creación de outfits, filtros, favoritos y experiencia de usuario.',
-    learning:
-      'Demuestra desarrollo mobile, diseño de interfaces, navegación entre pantallas, organización de información, formularios y lógica aplicada a una app de uso cotidiano.',
+    description: 'Aplicación móvil para organizar prendas, generar combinaciones personalizadas y planificar outfits mediante almacenamiento local.',
+    technologies: ['Flutter', 'Dart', 'Hive'],
+    status: 'Aplicación funcional en desarrollo',
+    technicalDetails: [
+      {
+        title: 'Recomendaciones locales',
+        description: 'El motor combina reglas de compatibilidad con las preferencias de la persona. Usa la distancia de Jaccard para comparar conjuntos de prendas y evitar sugerencias que solo cambian de orden.',
+      },
+      {
+        title: 'Planificación sin duplicados',
+        description: 'Hive guarda los planes separados del historial de uso. La aplicación evita repetir un outfit en la misma fecha y hora.',
+      },
+      {
+        title: 'Gestión de fotos',
+        description: 'En móvil, las fotos se copian al directorio privado de la aplicación. En la web, Hive conserva los bytes en lugar de rutas temporales.',
+      },
+      {
+        title: 'Pruebas',
+        description: 'Las pruebas unitarias, de widgets y de integración cubren la persistencia, la edición de planes y el registro de uso.',
+      },
+    ],
     screenshots: [
       '/images/projects/micloset/closet.png',
       '/images/projects/micloset/suggestions.png',
@@ -125,21 +135,26 @@ export const archivedProjects: Project[] = [
     ],
     previewFit: 'contain',
     previewFrame: 'phone',
-    demoUrl: '#',
-    repositoryUrl: '#',
   },
   {
     name: 'Caprichos de Luna',
-    description:
-      'Sitio web desarrollado para un emprendimiento real de venta de ropa, orientado a fortalecer su presencia digital, presentar productos, comunicar contenido útil, destacar una línea premium y facilitar el contacto con clientas.',
-    problemSolved:
-      'Ayuda a un negocio real a mejorar su imagen digital, ordenar su contenido comercial y ofrecer una experiencia más clara, atractiva y cercana para potenciales clientas.',
-    technologies: ['React', 'Vite', 'HTML', 'CSS', 'JavaScript/TypeScript'],
-    status: 'Proyecto aplicado a negocio real',
-    role:
-      'Diseño web, organización de contenido, estructura visual, enfoque comercial, experiencia de usuario y adaptación responsive.',
-    learning:
-      'Demuestra capacidad para aplicar desarrollo web a una necesidad real, considerando identidad de marca, contenido comercial, presentación visual, comunicación con clientas y experiencia responsive.',
+    description: 'Sitio web comercial para un emprendimiento de ropa, con contenido administrable, presentación de productos y canales de contacto.',
+    technologies: ['JavaScript y JSX', 'React', 'Vite', 'CSS', 'Supabase'],
+    status: 'Proyecto comercial',
+    technicalDetails: [
+      {
+        title: 'Contenido editable',
+        description: 'Los componentes de React separan la vitrina pública del panel de administración. Desde el panel se pueden editar productos, imágenes y enlaces sin modificar el código.',
+      },
+      {
+        title: 'Actualización dinámica',
+        description: 'Cuando Supabase notifica un cambio en la colección premium, la vitrina vuelve a consultar los productos y respeta el orden definido en el panel.',
+      },
+      {
+        title: 'Contacto ante fallos',
+        description: 'Si la consulta a Supabase falla o devuelve datos incompletos, los enlaces de Instagram y WhatsApp usan valores de respaldo locales.',
+      },
+    ],
     screenshots: [
       '/images/projects/caprichos-luna/home.png',
       '/images/projects/caprichos-luna/products.png',
@@ -150,8 +165,6 @@ export const archivedProjects: Project[] = [
       '/images/projects/caprichos-luna/mobile.png',
     ],
     previewFit: 'contain',
-    demoUrl: '#',
-    repositoryUrl: '#',
   },
 ];
 
@@ -159,33 +172,62 @@ export const projects: Project[] = [
   {
     name: 'Soluciones empresariales - EnergyACS / IMPOFUSION',
     type: 'Experiencia profesional',
-    status: 'Práctica finalizada',
-    description: 'Participación en el desarrollo de aplicaciones y sistemas empresariales orientados a digitalizar procesos industriales, comerciales y administrativos.',
-    problemSolved: 'Digitalizar procesos técnicos, centralizar información comercial y facilitar la gestión con autenticación, permisos e integración de datos.',
-    role: 'Desarrollo web y móvil, integración de datos, QA, pruebas funcionales y documentación técnica durante mi práctica profesional.',
-    learning: 'Trabajo con soluciones empresariales, persistencia offline, sincronización, autenticación, validación y documentación. Cierre técnico en entorno DEV.',
-    technologies: ['Flutter', 'Dart', 'Drift / SQLite', 'Supabase', 'WordPress', 'PHP', 'JavaScript', 'MySQL'],
+    status: 'Práctica profesional finalizada',
+    description: 'Soluciones móviles y web desarrolladas durante mi práctica profesional para digitalizar procesos industriales y comerciales.',
+    technologies: ['Flutter', 'Drift / SQLite', 'Supabase', 'WordPress', 'PHP', 'MySQL'],
+    technicalDetails: [
+      {
+        title: 'Trabajo sin conexión',
+        description: 'En IMPUS FUSION, Drift y SQLite permiten guardar registros técnicos en el dispositivo y sincronizarlos con Supabase cuando vuelve la conexión.',
+      },
+      {
+        title: 'Integración y permisos',
+        description: 'Participé en el desarrollo de formularios y la integración de datos en el Portal de Créditos y el CRM. Trabajé en la validación de solicitudes y en los controles de acceso por usuario.',
+      },
+      {
+        title: 'Calidad y documentación',
+        description: 'En el entorno de desarrollo participé en migraciones, pruebas funcionales y documentación técnica de los cambios.',
+      },
+    ],
     screenshots: energyacsGallery.map((image) => image.src),
     screenshotLabels: energyacsGallery.map((image) => `${image.category} · ${image.title}`),
     solutionGallery: energyacsGallery,
-    solutions: [
-      { name: 'IMPUS FUSION', description: 'Aplicación industrial con Flutter, Dart, Drift/SQLite y Supabase: persistencia offline, sincronización, autenticación e historial técnico.' },
-      { name: 'Portal de Créditos', description: 'WordPress, PHP, JavaScript y MySQL. Flujo de siete etapas con validación de RUT, OTP por correo, adjuntos, preevaluación y seguimiento privado.' },
-      { name: 'CRM comercial', description: 'Clientes, captación QR, permisos por vendedor, asignaciones, historial, agenda, recordatorios y exportaciones.' },
-      { name: 'E-IMPUS', description: 'Página de enlaces corporativos, integración de canales digitales y Política de Privacidad.' },
-    ],
     previewFit: 'contain',
     featured: true,
-    demoUrl: '#', repositoryUrl: '#',
   },
   {
     name: 'CitaJusta', type: 'Proyecto Capstone',
-    status: 'Prototipo funcional en desarrollo, sujeto a verificación.',
-    description: 'Plataforma de gestión y reserva de citas que permite consultar disponibilidad de servicios, encontrar horarios y facilitar la administración de atenciones entre usuarios e instituciones.',
-    problemSolved: 'Facilitar el acceso a citas disponibles y mejorar la coordinación de horarios, reservas y recursos de atención.',
-    role: 'Desarrollo de interfaces y flujos de reserva, búsqueda de disponibilidad y vistas de gestión institucional.',
-    learning: 'Desarrollo de interfaces, flujos de reserva, diseño de experiencia de usuario y gestión de información en una plataforma con distintos tipos de usuarios.',
-    technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Node.js', 'NestJS', 'Prisma', 'PostgreSQL'],
+    video: {
+      src: '/videos/citajusta-presentacion.mp4',
+      poster: '/videos/citajusta-portada.webp',
+      subtitle: 'Presentación del proyecto de título.',
+      duration: '3:40',
+    },
+    status: 'Proyecto de título finalizado',
+    description: 'Plataforma de gestión de citas que integra búsqueda de disponibilidad, reservas y reasignación automática de cupos mediante listas de espera.',
+    technologies: ['React', 'TypeScript', 'Tauri', 'NestJS', 'Prisma', 'PostgreSQL'],
+    technicalDetails: [
+      {
+        title: 'Arquitectura del equipo',
+        description: 'El monorepositorio reúne dos clientes en React, Vite y TypeScript: web y escritorio con Tauri. Ambos consumen una API REST modular en NestJS que accede a PostgreSQL mediante Prisma.',
+      },
+      {
+        title: 'Mi aporte',
+        description: 'Implementé la búsqueda por fecha y el inicio automático de la reasignación cuando una cancelación libera un cupo reutilizable.',
+      },
+      {
+        title: 'Acceso institucional',
+        description: 'Tras autenticar al usuario, la API comprueba sus permisos según el rol, la institución y la sede.',
+      },
+      {
+        title: 'Reservas simultáneas',
+        description: 'Las transacciones coordinan las reservas. Las pruebas automatizadas cubren cancelaciones y el caso de dos personas que solicitan el mismo cupo: se espera una reserva y un conflicto.',
+        evidence: {
+          label: 'Ver prueba de concurrencia en GitHub',
+          url: 'https://github.com/torresmatias23/CitaJusta/blob/076c136274970176d1ed6bd87268d3b5a621a514/apps/api/test/e2e/appointments.e2e.test.mjs#L219',
+        },
+      },
+    ],
     screenshots: [
       '/images/projects/citajusta/01-inicio-publico.png',
       '/images/projects/citajusta/07-busqueda-flexible-y-ubicacion.png',
@@ -199,7 +241,8 @@ export const projects: Project[] = [
       '/images/projects/citajusta/11-auditoria.png',
     ],
     screenshotLabels: ['Inicio público', 'Filtros y ubicación', 'Horarios disponibles', 'Confirmación de reserva', 'Mis citas', 'Lista de espera', 'Oferta de atención', 'Panel institucional', 'Reportes', 'Auditoría'],
-    previewFit: 'contain', demoUrl: '#', repositoryUrl: '#',
+    previewFit: 'contain',
+    repositoryUrl: 'https://github.com/torresmatias23/CitaJusta',
   },
   ...archivedProjects.filter((project) => !['Habita360', 'VoxIA'].includes(project.name)),
 ];
