@@ -10,7 +10,7 @@ const contact = {
   phoneHref: 'tel:+56999775734',
   whatsAppHref: 'https://wa.me/56999775734',
   githubHref: 'https://github.com/torresmatias23',
-  linkedinHref: 'https://www.linkedin.com/in/matias-torres-b312b8412/',
+  linkedinHref: 'https://www.linkedin.com/in/matias-torres-dev/',
 };
 
 function Contact() {

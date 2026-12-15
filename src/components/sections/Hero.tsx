@@ -4,7 +4,7 @@ import { academicProfile, cvUrl } from '../../data/profile';
 
 const links = {
   github: 'https://github.com/torresmatias23',
-  linkedin: 'https://www.linkedin.com/in/matias-torres-b312b8412/',
+  linkedin: 'https://www.linkedin.com/in/matias-torres-dev/',
 };
 
 function Hero() {
